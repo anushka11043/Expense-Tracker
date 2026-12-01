@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daybook | Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="top container">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">▥</span>
+      <div>
+        <strong>Daybook</strong>
+        <small>Personal Expense Tracker</small>
+      </div>
+    </div>
+    <time id="today"></time>
+  </header>
+
+  <main class="container">
+    <h1>Money overview</h1>
+
+    <section class="summary" aria-label="Balance summary">
+      <article class="balance card">
+        <div class="orbit" aria-hidden="true"></div>
+        <h2>Current balance</h2>
+        <p id="balance">₹0.00</p>
+
+        <div class="cashflow" aria-hidden="true">
+          <span id="income-share"></span>
+          <span id="expense-share"></span>
+        </div>
+        <p id="cashflow-caption">Track your income and spending here.</p>
+      </article>
+
+      <div class="totals">
+        <article class="metric card">
+          <span class="icon income" aria-hidden="true">↙</span>
+          <div>
+            <h2>Total income</h2>
+            <p id="income">₹0.00</p>
+          </div>
+        </article>
+
+        <article class="metric card">
+          <span class="icon expense" aria-hidden="true">↗</span>
+          <div>
+            <h2>Total expenses</h2>
+            <p id="expenses">₹0.00</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section class="panel card">
+        <h2>Add transaction</h2>
+
+        <form id="transaction-form" novalidate>
+          <fieldset>
+            <legend>Transaction type</legend>
+            <div class="segmented">
+              <label>
+                <input type="radio" name="type" value="expense" checked>
+                <span>↗ Expense</span>
+              </label>
+              <label>
+                <input type="radio" name="type" value="income">
+                <span>↙ Income</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <label for="name">Transaction name</label>
+          <input id="name" name="name" type="text" maxlength="70"
+                 placeholder="e.g. Groceries" required>
+
+          <label for="amount">Amount (₹)</label>
+          <input id="amount" name="amount" type="number" step="0.01"
+                 inputmode="decimal" placeholder="0.00" required>
+
+          <p id="error" class="message" role="alert"></p>
+          <button class="primary" type="submit">＋ Add transaction</button>
+        </form>
+      </section>
+
+      <section class="panel card">
+        <div class="history-heading">
+          <h2>Transaction history</h2>
+          <span id="count" class="count"></span>
+        </div>
+
+        <div class="history-controls">
+          <label for="filter">Show</label>
+          <select id="filter">
+            <option value="all">All transactions</option>
+            <option value="income">Income</option>
+            <option value="expense">Expenses</option>
+          </select>
+        </div>
+
+        <ul id="transactions"></ul>
+
+        <div id="empty" class="empty">
+          <span aria-hidden="true">≡</span>
+          <h3 id="empty-title">Your history starts here</h3>
+          <p id="empty-detail">Add your first income or expense to get started.</p>
+        </div>
+      </section>
+    </div>
+
+    <p id="storage-warning" class="message" role="status"></p>
+  </main>
+</body>
+</html>
